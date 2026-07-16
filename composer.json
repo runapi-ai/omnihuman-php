@@ -1,0 +1,49 @@
+{
+  "name": "runapi-ai/omnihuman",
+  "description": "RunAPI OmniHuman Composer package for PHP applications",
+  "type": "library",
+  "license": "Apache-2.0",
+  "authors": [
+    {
+      "name": "RunAPI",
+      "email": "contact@runapi.ai"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "runapi-ai/core": "^0.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "RunApi\\Omnihuman\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "RunApi\\Omnihuman\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "0.1.x-dev"
+    }
+  },
+  "minimum-stability": "stable",
+  "homepage": "https://runapi.ai/models/omnihuman",
+  "support": {
+    "source": "https://github.com/runapi-ai/omnihuman-php",
+    "docs": "https://runapi.ai/docs#sdk-omnihuman",
+    "issues": "https://github.com/runapi-ai/omnihuman-php/issues"
+  },
+  "keywords": [
+    "runapi",
+    "runapi-ai",
+    "php",
+    "composer",
+    "sdk",
+    "api",
+    "packagist",
+    "omnihuman",
+    "omnihuman-api"
+  ]
+}
