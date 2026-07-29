@@ -10,8 +10,8 @@ errors in PHP.
 
 This README is the PHP package guide for the public `omnihuman-php` split
 repository. For model details, use https://runapi.ai/models/omnihuman; for API
-reference, use https://runapi.ai/docs#omnihuman; for SDK docs, use
-https://runapi.ai/docs#sdk-omnihuman.
+reference, use https://runapi.ai/docs/api/omnihuman/audio-to-video; for SDK docs, use
+https://runapi.ai/docs/resources/sdks.
 
 ## Install
 
@@ -75,8 +75,8 @@ or your secret manager; never commit API keys or callback secrets.
 ## Links
 
 - Model page: https://runapi.ai/models/omnihuman
-- SDK docs: https://runapi.ai/docs#sdk-omnihuman
-- Product docs: https://runapi.ai/docs#omnihuman
+- SDK docs: https://runapi.ai/docs/resources/sdks
+- Product docs: https://runapi.ai/docs/api/omnihuman/audio-to-video
 - Pricing and rate limits: https://runapi.ai/models/omnihuman/1.5
 - Full catalog: https://runapi.ai/models
 - GitHub repository: https://github.com/runapi-ai/omnihuman-php

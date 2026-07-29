@@ -33,7 +33,7 @@
   "homepage": "https://runapi.ai/models/omnihuman",
   "support": {
     "source": "https://github.com/runapi-ai/omnihuman-php",
-    "docs": "https://runapi.ai/docs#sdk-omnihuman",
+    "docs": "https://runapi.ai/docs/resources/sdks",
     "issues": "https://github.com/runapi-ai/omnihuman-php/issues"
   },
   "keywords": [
