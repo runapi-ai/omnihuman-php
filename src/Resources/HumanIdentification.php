@@ -10,7 +10,6 @@ use RunApi\Core\RequestOptions;
 use RunApi\Core\Resources\TypedConfiguredResource;
 use RunApi\Omnihuman\Models\CompletedSubjectStatusTaskResponse;
 use RunApi\Omnihuman\Models\SubjectStatusTaskResponse;
-use RunApi\Omnihuman\Types;
 
 /** Human identification operations for OmniHuman. */
 readonly class HumanIdentification extends TypedConfiguredResource
@@ -61,10 +60,8 @@ readonly class HumanIdentification extends TypedConfiguredResource
         return new self(
             $http,
             '/api/v1/omnihuman/human_identification',
-            'omnihuman/human-identification',
             SubjectStatusTaskResponse::class,
             CompletedSubjectStatusTaskResponse::class,
-            Types::HUMAN_IDENTIFICATION_MODELS,
             'human-identification',
             SubjectStatusTaskResponse::class,
             CompletedSubjectStatusTaskResponse::class,

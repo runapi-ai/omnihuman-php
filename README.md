@@ -30,6 +30,11 @@ use RunApi\Omnihuman\OmnihumanClient;
 
 $client = new OmnihumanClient(); // reads RUNAPI_API_KEY
 
+$humanIdentificationTask = $client->humanIdentification->create([
+    'model' => 'omnihuman-1.5-human-identification',
+    'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg',
+]);
+
 $task = $client->audioToVideo->create([
     'model' => 'omnihuman-1.5',
     'enable_fast_mode' => true,
@@ -61,6 +66,7 @@ Use `create()` to submit a task and return quickly, `get()` to fetch the latest
 task state, and `run()` when a script should create and poll until completion.
 In web request handlers, prefer `create()` plus webhook or later `get()`
 polling so a worker is not held open.
+
 
 RunAPI-generated file URLs are temporary. Download and store generated files
 in your own durable storage within the retention window; do not treat returned

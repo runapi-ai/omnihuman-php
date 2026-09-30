@@ -29,16 +29,14 @@ final class OmnihumanClientTest extends TestCase
     public function testCreatePostsCompactedBodyToCorrectPath(): void
     {
         $transport = new QueueHttpClient([
-            new Response(200, [], '{"id":"task_1"}'),
-        ]);
+            new Response(200, [], '{"id":"task_1"}')]);
         $client = new OmnihumanClient(new ClientOptions(apiKey: 'k', httpClient: $transport, maxRetries: 0));
 
         $task = $client->humanIdentification->create([
             'model' => 'omnihuman-1.5-human-identification',
             'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg',
             'callback_url' => '',
-            'seed' => null,
-        ]);
+            'seed' => null]);
 
         $body = json_decode((string) $transport->requests[0]->getBody(), true, flags: JSON_THROW_ON_ERROR);
 
@@ -53,14 +51,12 @@ final class OmnihumanClientTest extends TestCase
     {
         $transport = new QueueHttpClient([
             new Response(200, [], '{"id":"task_1"}'),
-            new Response(200, [], '{"id":"task_1","status":"completed","subject_status":1,"extra_field":"kept"}'),
-        ]);
+            new Response(200, [], '{"id":"task_1","status":"completed","subject_status":1,"extra_field":"kept","usage":{"cost":0.05}}')]);
         $client = new OmnihumanClient(new ClientOptions(apiKey: 'k', httpClient: $transport, maxRetries: 0));
 
         $result = $client->humanIdentification->run([
             'model' => 'omnihuman-1.5-human-identification',
-            'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg',
-        ]);
+            'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg']);
 
         self::assertInstanceOf(CompletedSubjectStatusTaskResponse::class, $result);
         self::assertSame(1, $result->subjectStatus);
@@ -72,8 +68,7 @@ final class OmnihumanClientTest extends TestCase
     {
         $transport = new QueueHttpClient([
             new Response(200, [], '{"id":"task_1"}'),
-            new Response(200, [], '{"id":"task_1","status":"completed"}'),
-        ]);
+            new Response(200, [], '{"id":"task_1","status":"completed","usage":{"cost":0.05}}')]);
         $client = new OmnihumanClient(new ClientOptions(apiKey: 'k', httpClient: $transport, maxRetries: 0));
 
         $this->expectException(ValidationException::class);
@@ -81,34 +76,15 @@ final class OmnihumanClientTest extends TestCase
 
         $client->humanIdentification->run([
             'model' => 'omnihuman-1.5-human-identification',
-            'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg',
-        ]);
+            'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg']);
     }
 
-    public function testRejectsInvalidContractEnum(): void
-    {
-        $client = new OmnihumanClient(new ClientOptions(apiKey: 'k', httpClient: new QueueHttpClient([]), maxRetries: 0));
 
-        $this->expectException(ValidationException::class);
-        $this->expectExceptionMessage('output_resolution must be one of the allowed values');
-
-        $client->audioToVideo->create([
-        'model' => 'omnihuman-1.5',
-        'enable_fast_mode' => true,
-        'mask_urls' => ['https://cdn.runapi.ai/public/samples/mask.png'],
-        'prompt' => 'A product render',
-        'seed' => 1,
-        'source_audio_url' => 'https://cdn.runapi.ai/public/samples/voice.mp3',
-        'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg',
-        'output_resolution' => 'not-valid',
-        ]);
-    }
 
     public function testSecondaryResourceUsesItsOwnPath(): void
     {
         $transport = new QueueHttpClient([
-            new Response(200, [], '{"id":"task_2"}'),
-        ]);
+            new Response(200, [], '{"id":"task_2"}')]);
         $client = new OmnihumanClient(new ClientOptions(apiKey: 'k', httpClient: $transport, maxRetries: 0));
 
         $client->audioToVideo->create([
@@ -119,8 +95,7 @@ final class OmnihumanClientTest extends TestCase
             'prompt' => 'A product render',
             'seed' => 1,
             'source_audio_url' => 'https://cdn.runapi.ai/public/samples/voice.mp3',
-            'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg',
-        ]);
+            'source_image_url' => 'https://cdn.runapi.ai/public/samples/image.jpg']);
 
         self::assertSame('/api/v1/omnihuman/audio_to_video', $transport->requests[0]->getUri()->getPath());
     }

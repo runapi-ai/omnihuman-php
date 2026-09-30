@@ -10,7 +10,6 @@ use RunApi\Core\RequestOptions;
 use RunApi\Core\Resources\TypedConfiguredResource;
 use RunApi\Omnihuman\Models\CompletedVideoTaskResponse;
 use RunApi\Omnihuman\Models\VideoTaskResponse;
-use RunApi\Omnihuman\Types;
 
 /** Audio to video operations for OmniHuman. */
 readonly class AudioToVideo extends TypedConfiguredResource
@@ -73,10 +72,8 @@ readonly class AudioToVideo extends TypedConfiguredResource
         return new self(
             $http,
             '/api/v1/omnihuman/audio_to_video',
-            'omnihuman/audio-to-video',
             VideoTaskResponse::class,
             CompletedVideoTaskResponse::class,
-            Types::AUDIO_TO_VIDEO_MODELS,
             'audio-to-video',
             VideoTaskResponse::class,
             CompletedVideoTaskResponse::class,

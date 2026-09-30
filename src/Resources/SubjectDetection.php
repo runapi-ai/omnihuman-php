@@ -10,7 +10,6 @@ use RunApi\Core\RequestOptions;
 use RunApi\Core\Resources\TypedConfiguredResource;
 use RunApi\Omnihuman\Models\CompletedMaskTaskResponse;
 use RunApi\Omnihuman\Models\MaskTaskResponse;
-use RunApi\Omnihuman\Types;
 
 /** Subject detection operations for OmniHuman. */
 readonly class SubjectDetection extends TypedConfiguredResource
@@ -61,10 +60,8 @@ readonly class SubjectDetection extends TypedConfiguredResource
         return new self(
             $http,
             '/api/v1/omnihuman/subject_detection',
-            'omnihuman/subject-detection',
             MaskTaskResponse::class,
             CompletedMaskTaskResponse::class,
-            Types::SUBJECT_DETECTION_MODELS,
             'subject-detection',
             MaskTaskResponse::class,
             CompletedMaskTaskResponse::class,
